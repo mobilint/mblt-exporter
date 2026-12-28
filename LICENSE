@@ -1,0 +1,11 @@
+Mobilint Model Exporter
+
+Copyright (c) 2026 Mobilint, Inc. All rights reserved.
+
+Except for third-party components and materials expressly identified as being provided under a separate license, Mobilint Model Exporter, its documentation, and accompanying materials are proprietary to Mobilint, Inc. ("Mobilint") and are made available only to customers and users authorized by Mobilint.
+
+Use of the software is governed by the applicable license agreement or separate written agreement with Mobilint (the "Agreement"). Except as expressly permitted under the Agreement, and except to the extent permitted by applicable law and not capable of contractual waiver, you may not copy, modify, translate, adapt, reverse engineer, decompile, disassemble, analyze, distribute, publish, disclose, transfer, sublicense, sell, rent, lease, lend, host, provide as a service, or otherwise make the software available to an unauthorized third party.
+
+This notice does not itself grant any license and does not replace, amend, or modify the Agreement. Questions regarding authorization or licensing may be sent to tech-support@mobilint.com.
+
+Third-party components remain subject to their own licenses. See src/mblt_exporter/_mblt/NOTICE.md.
