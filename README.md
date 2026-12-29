@@ -20,7 +20,6 @@ The `.mblt` format stores Mobilint’s high-level intermediate representation (I
 You need Linux x86-64 and CPython 3.10. Clone the repository and install it together with the framework of the model you want to parse.
 
 ```bash
-git clone https://github.com/mobilint/mblt-exporter.git
 cd mblt-exporter
 pip install .
 pip install torch==2.7.1 torchvision==0.22.1
