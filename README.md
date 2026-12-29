@@ -64,34 +64,20 @@ export_mblt(model, "outputs/mobilenet_v2.mblt", input_shape=(1, 3, 224, 224))
 You can convert ONNX, Keras, and TFLite files or a TensorFlow SavedModel folder from the command line.
 
 ```bash
+# ONNX
 python -m mblt_exporter model.onnx -o model.mblt
-```
 
-If the model does not define its input size, specify it as in `--input-shape 1 3 224 224`.
-
-## Examples for other frameworks
-
-Prepare the ResNet-50 models in `examples/resnet50/`. This step requires TensorFlow. For the ONNX example, provide `models/resnet50.onnx` separately.
-
-```bash
-python prepare_models.py
-```
-
-Run the command for your framework. The `.mblt` file is saved in `outputs/`.
-
-```bash
 # Keras
-python export_mblt.py models/resnet50.keras -o outputs/resnet50_keras.mblt
+python -m mblt_exporter model.keras -o model.mblt
 
-# TensorFlow
-python export_mblt.py models/saved_model -o outputs/resnet50_tensorflow.mblt
+# TensorFlow SavedModel
+python -m mblt_exporter saved_model -o model.mblt
 
 # TFLite
-python export_mblt.py models/resnet50.tflite -o outputs/resnet50_tflite.mblt
-
-# ONNX
-python export_mblt.py models/resnet50.onnx -o outputs/resnet50_onnx.mblt
+python -m mblt_exporter model.tflite -o model.mblt
 ```
+
+If the model does not define its input size, specify it with `--input-shape` in the axis order of the source model, usually `1 3 224 224` for ONNX and `1 224 224 3` for Keras, TensorFlow, and TFLite.
 
 ## Supported devices
 
