@@ -64,34 +64,20 @@ export_mblt(model, "outputs/mobilenet_v2.mblt", input_shape=(1, 3, 224, 224))
 ONNX, Keras, TFLite 파일과 TensorFlow SavedModel 폴더는 명령줄에서 변환할 수 있습니다.
 
 ```bash
+# ONNX
 python -m mblt_exporter model.onnx -o model.mblt
-```
 
-입력 크기가 정해지지 않은 모델은 `--input-shape 1 3 224 224`처럼 크기를 함께 지정하세요.
-
-## 다른 프레임워크 예제
-
-`examples/resnet50/`에서 ResNet-50 모델을 준비합니다. TensorFlow가 필요하며, ONNX 예제에 사용할 `models/resnet50.onnx`는 별도로 준비하세요.
-
-```bash
-python prepare_models.py
-```
-
-원하는 프레임워크의 명령을 실행하면 `outputs/`에 `.mblt` 파일이 저장됩니다.
-
-```bash
 # Keras
-python export_mblt.py models/resnet50.keras -o outputs/resnet50_keras.mblt
+python -m mblt_exporter model.keras -o model.mblt
 
-# TensorFlow
-python export_mblt.py models/saved_model -o outputs/resnet50_tensorflow.mblt
+# TensorFlow SavedModel
+python -m mblt_exporter saved_model -o model.mblt
 
 # TFLite
-python export_mblt.py models/resnet50.tflite -o outputs/resnet50_tflite.mblt
-
-# ONNX
-python export_mblt.py models/resnet50.onnx -o outputs/resnet50_onnx.mblt
+python -m mblt_exporter model.tflite -o model.mblt
 ```
+
+입력 크기가 정해지지 않은 모델은 `--input-shape`로 크기를 함께 지정하세요. 축 순서는 원본 모델을 따릅니다. 보통 ONNX는 `1 3 224 224`, Keras·TensorFlow·TFLite는 `1 224 224 3`입니다.
 
 ## 지원 디바이스
 
