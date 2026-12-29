@@ -2,6 +2,7 @@
 
 import sys
 from importlib import import_module
+from importlib.util import find_spec
 from os import PathLike
 from pathlib import Path
 
@@ -14,6 +15,15 @@ _PROVIDER_BY_SUFFIX = {
     ".h5": "keras",
     ".hdf5": "keras",
     ".pb": "tensorflow",
+}
+
+# What each provider needs, in the versions tested in the README.
+_INSTALL = {
+    "torch": "torch==2.7.1 torchvision==0.22.1",
+    "keras": "tensorflow==2.17.0",
+    "tensorflow": "tensorflow==2.17.0",
+    "onnx": "onnx==1.16.2",
+    "tflite": "tflite==2.18.0",
 }
 
 
@@ -54,4 +64,8 @@ def load_provider(model):
         if isinstance(model, (str, PathLike))
         else _object_provider_name(model)
     )
+    install = _INSTALL[name]
+    package = install.split("==")[0]
+    if find_spec(package) is None:
+        raise ModuleNotFoundError(f"{package} is not installed. Run: pip install {install}", name=package)
     return import_module(f".{name}", __name__)

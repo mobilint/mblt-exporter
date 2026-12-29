@@ -20,7 +20,6 @@ Mobilint Model Exporter는 **qbcompiler**의 모델 파싱 기능을 간소화�
 Linux x86-64와 CPython 3.10이 필요합니다. 저장소를 내려받은 뒤 파싱할 모델의 프레임워크와 함께 설치하세요.
 
 ```bash
-git clone https://github.com/mobilint/mblt-exporter.git
 cd mblt-exporter
 pip install .
 pip install torch==2.7.1 torchvision==0.22.1
