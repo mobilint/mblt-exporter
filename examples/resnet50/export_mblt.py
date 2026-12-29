@@ -19,13 +19,15 @@ def main():
     )
     args = parser.parse_args()
 
-    model = args.model
+    model, input_shape = args.model, args.input_shape
     if model is None:
         from torchvision.models import ResNet50_Weights, resnet50
 
         model = resnet50(weights=ResNet50_Weights.DEFAULT)
+        # PyTorch 모델에는 입력 크기가 없으므로 직접 지정합니다.
+        input_shape = input_shape or (1, 3, 224, 224)
 
-    path = export_mblt(model, args.output, input_shape=args.input_shape, target_device=args.target_device)
+    path = export_mblt(model, args.output, input_shape=input_shape, target_device=args.target_device)
     print(path)
 
 

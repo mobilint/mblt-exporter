@@ -51,7 +51,7 @@ python export_mblt.py -o outputs/resnet50.mblt
 
 ## 내 모델 변환하기
 
-직접 만든 PyTorch 모델은 `nn.Module` 객체로 전달하고 입력 크기를 지정합니다.
+직접 만든 PyTorch 모델은 `nn.Module` 객체로 전달합니다. PyTorch 모델에는 입력 크기가 저장되어 있지 않으므로, 배치를 포함한 크기를 `input_shape`로 반드시 지정하세요.
 
 ```python
 from torchvision.models import mobilenet_v2
@@ -69,9 +69,9 @@ python -m mblt_exporter model.onnx -o model.mblt
 
 입력 크기가 정해지지 않은 모델은 `--input-shape 1 3 224 224`처럼 크기를 함께 지정하세요.
 
-## 프레임워크별 예제
+## 다른 프레임워크 예제
 
-`examples/resnet50/`에서 ResNet-50 모델을 준비합니다. PyTorch와 TensorFlow가 모두 필요하며, ONNX 예제에 사용할 `models/resnet50.onnx`는 별도로 준비하세요.
+`examples/resnet50/`에서 ResNet-50 모델을 준비합니다. TensorFlow가 필요하며, ONNX 예제에 사용할 `models/resnet50.onnx`는 별도로 준비하세요.
 
 ```bash
 python prepare_models.py
@@ -80,9 +80,6 @@ python prepare_models.py
 원하는 프레임워크의 명령을 실행하면 `outputs/`에 `.mblt` 파일이 저장됩니다.
 
 ```bash
-# PyTorch
-python export_mblt.py models/resnet50.pth -o outputs/resnet50_torch.mblt
-
 # Keras
 python export_mblt.py models/resnet50.keras -o outputs/resnet50_keras.mblt
 
