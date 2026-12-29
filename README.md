@@ -51,7 +51,7 @@ Open the file in [Mobilint Netron](https://netron.mobilint.com/) to inspect the 
 
 ## Convert your own model
 
-Pass your own PyTorch model as an `nn.Module` object and specify its input size.
+Pass your own PyTorch model as an `nn.Module` object. PyTorch models do not store their input size, so you must specify `input_shape`, including the batch dimension.
 
 ```python
 from torchvision.models import mobilenet_v2
@@ -69,9 +69,9 @@ python -m mblt_exporter model.onnx -o model.mblt
 
 If the model does not define its input size, specify it as in `--input-shape 1 3 224 224`.
 
-## Examples by framework
+## Examples for other frameworks
 
-Prepare the ResNet-50 models in `examples/resnet50/`. This step requires both PyTorch and TensorFlow. For the ONNX example, provide `models/resnet50.onnx` separately.
+Prepare the ResNet-50 models in `examples/resnet50/`. This step requires TensorFlow. For the ONNX example, provide `models/resnet50.onnx` separately.
 
 ```bash
 python prepare_models.py
@@ -80,9 +80,6 @@ python prepare_models.py
 Run the command for your framework. The `.mblt` file is saved in `outputs/`.
 
 ```bash
-# PyTorch
-python export_mblt.py models/resnet50.pth -o outputs/resnet50_torch.mblt
-
 # Keras
 python export_mblt.py models/resnet50.keras -o outputs/resnet50_keras.mblt
 
